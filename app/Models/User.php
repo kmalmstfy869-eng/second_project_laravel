@@ -14,6 +14,14 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
+use HasFactory;
+
+public function posts(){
+
+
+return $this->hasMany(Post::class);
+
+}
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 

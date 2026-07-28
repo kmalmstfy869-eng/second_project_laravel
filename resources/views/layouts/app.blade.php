@@ -65,7 +65,6 @@
                                         <a class="dropdown-item" href="{{ route('home3') }}">Home 3</a>
                                         <a class="dropdown-item" href="{{ route('home4') }}">Home 4</a>
                                         <a class="dropdown-item" href="{{ route('home5') }}">Home 5</a>
-                                        <a class="dropdown-item" href="{{ route('home6') }}">Home 6</a>
                                     </div>
                                 </li>
                                 <li class="nav-item dropdown">
@@ -75,16 +74,20 @@
                                         Blog Posts
                                     </a>
                                     <div class="dropdown-menu" aria-labelledby="navbarDropdown2">
-                                        <a class="dropdown-item" href="{{ route('blog.standard-fullwidth') }}">Standard Fullwidth</a>
-                                        <a class="dropdown-item" href="{{ route('blog.standard-left-sidebar') }}">Standard Left
+                                        <a class="dropdown-item" href="{{ route('blog.standard-fullwidth') }}">Standard
+                                            Fullwidth</a>
+                                        <a class="dropdown-item"
+                                            href="{{ route('blog.standard-left-sidebar') }}">Standard Left
                                             Sidebar</a>
-                                        <a class="dropdown-item" href="{{ route('blog.standard-right-sidebar') }}">Standard Right
+                                        <a class="dropdown-item"
+                                            href="{{ route('blog.standard-right-sidebar') }}">Standard Right
                                             Sidebar</a>
                                     </div>
                                 </li>
 
                                 <li class="nav-item"><a href="{{ route('about') }}" class="nav-link">About</a></li>
-                                <li class="nav-item"><a href="{{ route('fashion') }}" class="nav-link">Category</a></li>
+                                <li class="nav-item"><a href="{{ route('fashion') }}" class="nav-link">Category</a>
+                                </li>
                                 <li class="nav-item dropdown">
                                     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown3"
                                         role="button" data-toggle="dropdown" aria-haspopup="true"
@@ -100,7 +103,9 @@
                                     </div>
                                 </li>
 
-                                <li class="nav-item"><a href="{{ route('contact') }}" class="nav-link">Contact</a></li>
+                                <li class="nav-item"><a href="{{ route('contact') }}" class="nav-link">Contact</a>
+                                <li class="nav-item"><a href="{{ route('dashboard') }}" class="nav-link">Admin</a>
+                                </li>
                             </ul>
 
                             <ul class="list-inline mb-0 d-block d-lg-none">
@@ -129,7 +134,31 @@
 
     @yield('content')
 
-@php($flage=isset($flage) ? $flage : false);
+
+
+    @php($posts = isset($posts) ? $posts : false);
+
+    @if ($posts)
+
+
+            {{ $posts->links() }}
+
+        @else
+            <div class="m-auto">
+                <div class="pagination mt-5 pt-4">
+                    <ul class="list-inline ">
+                        <li class="list-inline-item"><a href="#" class="active">1</a></li>
+                        <li class="list-inline-item"><a href="#">2</a></li>
+                        <li class="list-inline-item"><a href="#">3</a></li>
+                        <li class="list-inline-item"><a href="#" class="prev-posts"><i
+                                    class="ti-arrow-right"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+    @endif
+
+
+    @php($flage = isset($flage) ? $flage : false);
 
     @if ($flage)
         @yield('extrafooter')

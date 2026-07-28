@@ -6,7 +6,7 @@
  */
 
 
-(function ($) { 
+(function ($) {
 	'use strict';
 	/* ----------------------------------------------------------- */
 	/*  Site search
@@ -24,7 +24,7 @@
 
     });
 
- // instafeed Js 
+ // instafeed Js
 
  if (($('#instafeed').length) !== 0) {
     var userId = $('#instafeed').attr('data-userId');
@@ -84,10 +84,10 @@
             slidesToScroll: 1
           }
         }
-      
+
       ]
   });
- 
+
  // post gallery
 
         $('.post_gallery').owlCarousel({
@@ -107,13 +107,13 @@
                 }
             }
         });
-	
+
 
 
 	$('.post-slide').slick({
 		fade: true,
     autplay:true
-	});		
+	});
 
 	// magnific Popup iframe
 

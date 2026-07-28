@@ -1,40 +1,45 @@
-@props(['title', 'date', 'url', 'image'])
+@php
+    $sliderPosts = isset($sliderPosts) ? $sliderPosts : [];
+    $posts = isset($posts) ? $posts : [];
+@endphp
+
 @extends('layouts.app')
 
+
+
+
 @section('content')
+@if($posts->isEmpty()&&$sliderPosts->isempty())
+<div class="text-center py-5">
+    <h4 class="text-muted">No posts found.</h4>
+</div>
+@else
     <section class="slider mt-4">
         <div class="container-fluid">
             <div class="row no-gutters">
                 <div class="col-lg-12 col-sm-12 col-md-12 slider-wrap">
-
-                    <x-card1 title="Lifestyle" date="January 2, 2019" :url="route('blog') "
-                        :image=" asset('images/slider/slider1.jpg') ">
-                        Tips for Taking a Long-term Trip
-                    </x-card1>
-
-                    <x-card1 title="Travel" date="September 15, 2019" :url=" route('blog') "
-                    :image=" asset('images/slider/slider2.jpg') ">
-                        Trip to California
-                    </x-card1>
-
-                    <x-card1 title="weekends" date="June 12, 2019" :url=" route('blog') "
-                        :image="asset('images/slider/slider3.jpg') ">
-                        Our Favorite Weekend Getaways
-                    </x-card1>
-
-                    <x-card1 title="Travel" date="September 15, 2019" :url="route('blog') "
-                        :image="asset('images/slider/slider2.jpg')">
-                        Trip to California
-                    </x-card1>
-
-                    <x-card1 title="Travel" date="September 15, 2019" :url="route('blog')"
-                        :image="asset('images/slider/slider3.jpg')">
-                        Trip to California
-                    </x-card1>
+                    @foreach ($sliderPosts as $sliderPost)
+                        <div class="slider-item">
+                            <div class="slider-item-content">
+                                <div class="post-thumb mb-4">
+                                    <a href="{{ route('blog') }}">
+                                        <img src=" {{ asset('images/slider/slider1.jpg') }}" alt="" class="img-fluid">
+                                    </a>
+                                </div>
+                                <div class="slider-post-content">
+                                    <span
+                                        class="cat-name text-color font-sm font-extra text-uppercase letter-spacing">{{ $sliderPost->category->name }}</span>
+                                    <h3 class="post-title mt-1"><a href="{{ route('blog') }}">{{ $sliderPost->title }}</a>
+                                    </h3>
+                                    <span class=" text-muted  text-capitalize">
+                                        {{ $sliderPost->created_at->format('F j, Y') }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
 
                 </div>
             </div>
-        </div>
         </div>
     </section>
 
@@ -44,70 +49,27 @@
                 <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
                     <div class="row">
 
+                        @foreach ($posts as $post)
+                            <div class="col-lg-3 col-md-6">
+                                <article class="post-grid mb-5">
+                                    <a class="post-thumb mb-4 d-block" href="{{ route('blog') }}">
+                                        <img src="{{ $post->image }}" alt="" class="img-fluid w-100">
+                                    </a>
+                                    <span
+                                        class="cat-name text-color font-extra text-sm text-uppercase letter-spacing-1">{{ $post->category->name }}</span>
+                                    <h3 class="post-title mt-1"><a href="{{ route('blog') }}">
+                                            {{ $post->title }}
+                                        </a>
+                                    </h3>
 
-                        <x-card2 title="Explore" date="June 15, 2019" :url=" route('blog')" :image="asset('images/news/f1.jpg')">
-                            The best place to explore to enjoy
-                        </x-card2>
+                                    <span
+                                        class="text-muted letter-spacing text-uppercase font-sm">{{ $post->created_at->format('F j, Y') }}</span>
 
-                        <x-card2 title="Lifestyle" date="September 15, 2019" :url=" route('blog') " :image="asset('images/news/f2.jpg')">>
-                            How to Make list for travelling alone
-                        </x-card2>
-
-                        <x-card2 title="Food" date="September 15, 2019" :url="route('blog') " :image="asset('images/news/f3.jpg')">>
-                            5 ingredient cilantro vinaigrette
-                        </x-card2>
-
-                        <x-card2 title="Explore" date="March 20, 2019" :url="route('blog')" :image="asset('images/news/f4.jpg')">>
-                            A Simple Way to Feel Like Home When You Travel
-                        </x-card2>
-
-                        <x-card2 title="Experience" date="September 15, 2019" :url="route('blog') " :image="asset('images/news/f5.jpg')">>
-                            What Type of Traveller Are You?
-                        </x-card2>
-
-                        <x-card2 title="Travel" date="July 10, 2019" :url="route('blog') " :image="asset('images/news/f6.jpg')">>
-                            A Road Trip Review of the 2018
-                        </x-card2>
-
-                        <x-card2 title="music" date="September 15, 2019" :url="route('blog')" :image="asset('images/news/f7.jpg')">>
-                            Portugal’s Sunset summer vission
-                        </x-card2>
-
-                        <x-card2 title="beauty" date="March 12, 2019" :url="route('blog') " :image="asset('images/news/f8.jpg')">>
-                           The best soft Tropical Getaway
-                        </x-card2>
-
-                        <x-card2 title="Travel" date="April 19, 2019" :url="route('blog') " :image="asset('images/news/f9.jpg')">>
-                           Memoriable Paris Girls Trip
-                        </x-card2>
-
-                        <x-card2 title="Experience" date="February 15, 2019" :url="route('blog') " :image="asset('images/news/f10.jpg')">>
-                           How to Plan your Trip the Right Way
-                        </x-card2>
-
-                        <x-card2 title="Travel" date="August 15, 2019" :url="route('blog') " :image="asset('images/news/f11.jpg')">>
-                          8 Powerful Ways to Add Vibrant Colour to Your Life
-                        </x-card2>
-
-                        <x-card2 title="Lifestyle" date="October 2, 2019" :url="route('blog') " :image="asset('images/news/f11.jpg')">>
-                        The best to-do list to help boost your productivity
-                        </x-card2>
-
-
-
-                <div class="m-auto">
-                    <div class="pagination mt-5 pt-4">
-                        <ul class="list-inline ">
-                            <li class="list-inline-item"><a href="#" class="active">1</a></li>
-                            <li class="list-inline-item"><a href="#">2</a></li>
-                            <li class="list-inline-item"><a href="#">3</a></li>
-                            <li class="list-inline-item"><a href="#" class="prev-posts"><i
-                                        class="ti-arrow-right"></i></a></li>
-                        </ul>
+                                </article>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
-            </div>
-        </div>
     </section>
 @endsection
 
@@ -134,3 +96,4 @@
                 </div>
             </div>
         @endsection
+@endif

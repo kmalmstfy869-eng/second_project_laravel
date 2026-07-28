@@ -9,7 +9,7 @@
 Author       : Revolve
 Template Name: Minimal Blog Template
 Author URI : https://themefisher.com/
-Description: Revolve,blog,minimal,multipage,contact 
+Description: Revolve,blog,minimal,multipage,contact
 Version      : 1.0
 */
 /*------------------------------------------------------------------
@@ -61,7 +61,7 @@ Version      : 1.0
   8.3. Sidebar Nav
   8.4. Newsletter
   8.5. Tags
-  8.6. Review Post 
+  8.6. Review Post
   8.7. Top Authors
 
 9. VIDEO GALLERY
@@ -1433,3 +1433,47 @@ footer
   }
 }
 /*# sourceMappingURL=style.css.map */
+.pagination {
+    justify-content: center;
+}
+
+.pagination ul {
+    margin: 0;
+    padding: 0;
+}
+
+.pagination li {
+    display: inline-block;
+    margin: 0 4px;
+    list-style: none;
+}
+
+.pagination .page-link {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    color: #000;
+    border: none;
+    border-radius: 0;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.pagination .page-link:hover {
+    background: #ce8460;
+    color: #fff;
+}
+
+.pagination .active .page-link {
+    background: #ce8460;
+    color: #fff;
+}
+
+.pagination .disabled .page-link {
+    background: #eee;
+    color: #999;
+    cursor: not-allowed;
+}
